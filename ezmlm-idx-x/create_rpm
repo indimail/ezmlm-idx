@@ -117,8 +117,8 @@ echo -n "Build RPM for ezmlm-idx-"$version"-1."$release" (Y/N) - "
 read key
 if [ " $key" = " Y" -o " $key" = " y" ] ; then
 	tmprel=`cat ezmlm-idx-x/conf-release 2>/dev/null`
-	if [ ! " $tmprel" = " 1.$release" ] ; then
-		echo 1.$release > ezmlm-idx-x/conf-release
+	if [ ! " $tmprel" = " $release" ] ; then
+		echo $release > ezmlm-idx-x/conf-release
 		cd ezmlm-idx-x
 		make -s ezmlm-idx.spec
 		cp ezmlm-idx.spec /tmp
@@ -139,6 +139,7 @@ if [ " $key" = " Y" -o " $key" = " y" ] ; then
 		build_arch=`rpmbuild --showrc|grep "^build arch" | awk '{print $4}'`
 		for i in ezmlm-idx ezmlm-idx-cgi ezmlm-idx-mysql ezmlm-idx-sqlite3 ezmlm-idx-pgsql
 		do
+			echo $rpmbuild/RPMS/$build_arch/$i-"$version"-"1.$release".$dist.$build_arch.rpm
 			rpm --addsign $rpmbuild/RPMS/$build_arch/$i-"$version"-"1.$release".$dist.$build_arch.rpm
 		done
 		rpm --addsign $rpmbuild/SRPMS/ezmlm-idx-"$version"-"1.$release".$dist.src.rpm
