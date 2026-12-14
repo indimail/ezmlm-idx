@@ -708,6 +708,8 @@ INSTALL.cgi: INSTALL.cgi.in conf-cgidir
 	| sed s}CGIDIR}"`head -1 conf-cgidir`"}g \
 	> INSTALL.cgi
 
+install-strip: install
+
 install: \
 it man installer conf-bin conf-sysconfdir conf-lang conf-lib BIN SBIN ETC LIBEXEC LIB MAN
 	mkdir -p $(DESTDIR)"`head -n 1 conf-bin`"
